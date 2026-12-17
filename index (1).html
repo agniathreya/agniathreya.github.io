@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>agniathreya</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono/700.css">
+<style>
+  :root{
+    --bg:#0a0b0a; --body:#c3c7c4; --faint:#6a716d;
+    --red:#6E0E22; --ox:#6E0E22; --olive:#858418;
+    --mono:"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; min-height:100%; background:var(--bg); }
+  body{ font-family:var(--mono); color:var(--body); font-size:13.5px; line-height:1.85;
+    -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+
+  #bg{ position:fixed; inset:0; z-index:0; }
+  #scan{ position:fixed; inset:0; z-index:3; pointer-events:none; opacity:.45;
+    background:repeating-linear-gradient(to bottom, transparent 0 2px, rgba(0,0,0,.2) 2px 3px);
+    mix-blend-mode:multiply; }
+  #vig{ position:fixed; inset:0; z-index:3; pointer-events:none;
+    background:radial-gradient(130% 100% at 50% 40%, transparent 55%, rgba(0,0,0,.72)); }
+
+  #wrap{ position:relative; z-index:2; width:100%; padding:7vh 3vw 12vh;
+    display:flex; gap:3vw; align-items:flex-start; flex-wrap:wrap; }
+  .left{ flex:0 1 560px; min-width:0; }
+
+  .right{ flex:1 1 440px; display:flex; }
+  .sigils{ position:relative; margin:0 auto; }
+  pre.art{ margin:0; white-space:pre; line-height:1; font-size:13px;
+    background:linear-gradient(155deg, var(--ox) 0%, var(--ox) 38%, var(--olive) 62%, var(--olive) 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent; }
+  pre.base{ position:relative; left:160px; }
+  pre.ov1{ position:absolute; top:-1.5em; left:calc(-5ch + 60px); }
+  pre.ov2{ position:absolute; top:58%; left:47ch; }
+
+  .line{ white-space:pre-wrap; word-break:break-word; margin:0; }
+  .gap{ height:1em; }
+  .bul{ display:flex; align-items:flex-start; gap:.45rem; }
+  .bul .mk{ flex:0 0 auto; color:var(--olive); padding:0 .35rem 0 .25rem; }
+  .bul .btext{ flex:1 1 auto; min-width:0; white-space:pre-wrap; }
+  .body{color:var(--body);} .faint{color:var(--faint);}
+  .red{color:var(--red);} .olive{color:var(--olive);}
+
+  #entry{ display:flex; align-items:baseline; margin-top:.6em; }
+  .prompt{ white-space:pre; }
+  .pu{ color:var(--red); } .pp{ color:var(--faint); }
+  #line{ color:var(--body); white-space:pre; }
+  #cursor{ display:inline-block; width:8px; height:14px; margin-left:3px; transform:translateY(2px);
+    background:var(--olive); animation:blink 1.05s steps(1) infinite; }
+  @keyframes blink{ 50%{opacity:.1;} }
+  #hidden{ position:absolute; left:-9999px; opacity:0; }
+  a{ color:var(--olive); text-decoration:none; border-bottom:1px solid rgba(133,132,24,.5); }
+  a:hover{ color:#fff; }
+
+  #wrap.glitch{ animation:gl .18s steps(2,end) 1; }
+  @keyframes gl{
+    0%{ text-shadow:-1px 0 var(--red), 1px 0 var(--olive); }
+    40%{ transform:translateX(-1px); clip-path:inset(42% 0 40% 0); }
+    70%{ transform:translateX(1px); clip-path:inset(0 0 0 0); text-shadow:1px 0 var(--red), -1px 0 var(--olive); }
+    100%{ transform:none; text-shadow:none; }
+  }
+  @media (max-width:820px){ body{font-size:12px;} .left{flex:1 1 100%;} .right{ margin:2rem auto 0; } pre.art{font-size:8px;} }
+  @media (prefers-reduced-motion:reduce){ #cursor,#wrap.glitch{animation:none;} }
+</style>
+</head>
+<body>
+  <canvas id="bg"></canvas>
+  <div id="scan"></div>
+  <div id="vig"></div>
+
+  <div id="wrap">
+    <div class="left">
+      <div id="boot"></div>
+      <div id="out"></div>
+      <div id="entry">
+        <span class="prompt"><span class="pu">root</span><span class="pp">@agniathreya:~# </span></span>
+        <span id="line"></span>
+      </div>
+      <input id="hidden" autocomplete="off" autocapitalize="off" spellcheck="false" />
+    </div>
+    <div class="right">
+      <div class="sigils">
+<pre class="art base">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠸⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⢿⢳⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠰⠶⠖⠐⠒⠒⢶⡫⢞⣷⣷⠤⠄⣤⣤⡄⣤⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠹⡜⡾⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣃⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⡇⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢋⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡴⠂⠀⠀⣿⡇⠀⠀⠀⠲⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⠟⠀⠀⠀⠀⣟⡿⠃⠀⠀⠀⠘⡆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡾⡄⠀⠀⣷⡀⣛⡇⣀⡆⠀⠀⢠⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣷⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣟⣿⣤⡤⣻⡿⣟⡾⣿⣟⢲⣲⣯⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡭⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠚⠒⠋⠋⡼⣿⡗⢧⠘⠦⠬⠎⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⣤⣀⣿⡇⣀⣄⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡟⡄⠀⢠⡀⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣤⠤⢤⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⣾⡽⠿⣿⣓⠿⣏⡿⢮⣦⠀⠀⠀⠀⠀⢀⡾⠋⠑⠀⠀⠀⢺⣽⢿⣂⢰⡧⣈⠙⢶⣤⣀⠀⠀⠀⠀⠀⢀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡼⡿⠁⠀⠀⢱⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢹⣉⠀⠀⠉⢹⡿⠁⠀⠀⢹⡃⠀⠀⠀⠀⢘⣗⠤⣤⢼⣷⣳⠯⠧⠧⠭⢯⣛⢾⣻⣿⣹⣛⡷⣄⠀⢀⣠⠞⠁⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣞⣿⠁⠀⠀⠀⠈⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⠒⠀⢢⠼⢧⡄⠀⠒⠉⠀⣀⣤⣴⡞⣿⣿⡿⣿⢭⠁⠀⠀⠀⠀⠀⠀⠈⢻⡟⠁⠀⠀⠈⠙⢟⣿⠃⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⢀⣀⣴⡀⠀⠀⠀⠀⠈⣿⢯⣧⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣤⡄⢀⣰⡀⠀⠀⢈⣿⣻⡀⠀⢀⠄⣸⣻⣟⠽⠋⠙⠟⠀⠀⢻⠀⠀⠀⠀⠀⠀⠀⠀⢸⡅⠀⠀⠀⠀⠀⠀⠱⡽⣆⠀⠀⠀⠀
+⠈⠉⠉⠉⠙⠻⠛⠙⠓⢯⡼⢯⡽⠛⠙⠛⠓⠛⠛⠋⠻⢽⢍⠿⡻⠿⠿⠿⠉⠿⠿⠏⠯⣿⠯⠭⣣⠿⣻⣷⣽⣺⡿⣟⣗⡿⠁⠀⠀⠀⠀⠀⠘⠁⠀⠀⠀⠀⠀⠀⠀⠀⢘⡂⠀⠀⠀⠀⠀⠀⠀⢹⡟⢧⡀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠀⠘⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⢯⣿⡷⠀⠀⠀⠀⠀⠀⠀⠀⠘⠀⠀⠉⠀⡟⡿⠙⠓⠓⢘⣞⣤⠄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⠄⠀⠀⠀⠀⠀⠀⠀⠀⠃⠀⢻⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡞⣱⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠙⣶⡽⠀⠀⠀⢸⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⣷⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⠦⠤⣤⡴⠾⠚⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠠⣿⡷⣧⣀⣠⣿⣄⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣸⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⠀⠀⠀⠀⠀⠀⠀⠀⢠⣏⣾⡟⡭⢼⣻⣿⠏⠀⠀⠐⣆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣸⠀⠀⠀⠀⠀⠀⠀⠀⠀⢓⣮⢇⡧⠀⠙⣝⣄⠀⣴⠀⡼⡆⠀⠀⠀⠀⠀⠀⠀⡴⣶⣄⡀⣰⡟⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣠⣤⠤⣤⡶⠦⣤⣶⣿⣷⣤⣄⢀⠀⠀⢀⡼⠃⢸⣹⢸⠀⣀⣠⣿⡾⠭⢼⣗⣷⣷⣒⣒⡒⣶⣆⣴⣖⡿⣿⣯⣏⢽⣻⢾⡗⠒⠒⠒⠒⠒⠒⠖⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣠⣖⣿⡿⠿⠻⣝⡾⠃⠙⡞⠹⠛⠉⠉⠓⠫⢶⣒⣯⢧⠀⠻⣽⢸⠀⠘⣿⡏⠀⠀⠈⠃⠀⠀⠀⠀⠀⠀⠀⠀⠁⠻⠿⠖⠀⢳⣻⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣴⣿⡯⠀⠁⠀⠀⠀⢹⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⡎⣾⡖⣽⣾⣵⣿⠃⠀⡟⡾⠉⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡟⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡏
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⣤⡴⠟⠋⠁⠀⠀⠀⠀⠀⠸⠆⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡷⠋⠉⠙⡝⣟⢻⣳⠘⣿⡁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⠇
+⠀⠀⠀⠀⠀⠀⠀⠀⢀⣼⠝⠋⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠁⠀⠀⠴⠓⣯⡟⢻⢅⣧⢧⣀⣠⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡾⠀
+⠀⠀⠀⠀⠀⠀⠀⢰⠟⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢤⡼⣿⣳⡼⢻⣎⣯⢷⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⣾⠃⠀
+⠀⠀⠀⠀⠀⠀⢠⠟⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⠘⡞⡟⠀⠀⡏⣾⣎⣆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡀⠀⠀⠀⠀⠁⠀⠀⠀⠀⠀⠀⣀⣀⡤⣾⡿⠃⠀⠀
+⠀⠀⠀⠀⠀⠀⠘⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢹⢦⣧⣾⣿⡶⣻⢯⣏⠫⣦⡀⠀⠀⣀⠀⠀⠀⡀⠀⠀⠉⠉⠳⣄⠀⠀⠀⠀⢀⠀⠀⠀⠘⡞⣍⡽⠁⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠛⢻⠞⢩⡇⢹⡚⢺⡄⠀⠪⡽⣿⡇⠀⢀⡾⠁⠀⠀⠀⠀⢀⡏⣇⠀⠀⠀⢸⢆⣀⣀⣴⠗⠋⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢨⡇⠀⠀⠀⡇⣼⢽⣤⠀⠛⠙⠻⡾⣿⣇⡀⡀⠀⣀⣤⢾⣿⢩⠀⣀⣠⣿⣿⣺⠛⠛⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣸⣇⠀⠀⠀⠀⠉⢳⡃⠀⠀⠀⠀⣹⠟⠉⠉⠓⢟⣿⡫⠟⠚⠐⡛⢳⡋⠀⠉⢷⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠉⠉⠉⠉⠉⠉⠉⠋⠋⠛⠛⠛⠻⡿⣻⠗⠒⠒⠒⠀⠺⣝⠂⠀⠀⢠⠏⠀⠀⠀⠀⠀⠙⠓⠒⠒⠚⠁⠈⠁⠀⠀⠸⠃⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢹⢇⡀⠀⠀⠀⣀⣸⣇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣤⣤⣿⠏⠀⠀⠀⡾⠳⣽⡯⠗⠒⠒⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣼⠁⠀⢳⡇⠀⠀⠈⣥⡴⡿⠀⠀⠐⡆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠸⡲⣤⡞⡇⠀⠀⢠⢧⣾⣇⠀⠀⣰⠇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠉⠛⢻⡿⠂⢀⣼⡿⡶⡱⣿⢾⠟⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⢳⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣤⣿⡷⠀⣞⣿⡝⠀⠈⠉⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠈⢷⣠⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⣀⠀⠀⠀⠀⣯⣟⣶⣽⡞⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠈⢮⣶⣄⢀⠀⠀⠀⠀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣴⠏⠁⠈⡉⠁⠀⠀⣶⣷⠛⠉⠘⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠻⣻⣟⣄⡀⠀⣼⠃⠀⠀⠀⣠⡴⠚⠓⠲⠄⢀⣴⣟⡾⡄⠀⠀⢳⣤⡤⣴⣿⡟⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠀⠙⣿⣍⣣⢀⣠⡆⡼⣿⡁⠀⠀⠚⢫⠉⠙⢮⢿⣝⢢⣤⣾⡟⠓⠿⢻⡞⣧⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠚⠻⠉⢳⣯⢷⢵⣓⣦⣄⣤⣾⣦⣀⣾⠞⠒⠙⣿⢟⠀⠀⡤⠼⣭⠟⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠓⠲⠾⠽⠵⠃⣀⣠⣴⣧⢯⣯⣀⡁⣀⣀⣠⠼⠙⠛⠋⡇⣾⣧⣤⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠉⠉⠛⠛⠚⠛⠛⠋⠉⠉⠁⠀⠀⠀⠀⠀⠻⢼⣽⠛⣧⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢳⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢴⡿⣽⡖⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⡅⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢘⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</pre>
+<pre class="art ov1">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣴⣆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⡠⠄⠀⠀⠀⠀⢀⡲⢷⠷⢧⣄⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⢠⠜⠁⠀⠀⠀⠀⠀⢠⣣⡓⡉⣧⠎⠋⢖⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⣰⠃⠀⠀⠀⠀⠀⠀⠀⠈⠉⢰⣻⣷⡦⠉⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⢀⣔⠦⣤⣇⠀⠀⠀⠀⠀⡆⠀⠀⠀⠀⠸⣙⣯⣡⠀⠀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠈⠀⠀⢹⣧⣢⠀⠀⠀⠀⡇⠀⠀⠀⣤⠂⡟⡟⣈⡳⡀⠀⡀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠛⠸⣻⡘⠀⡀⡀⣜⣇⡄⠀⠀⣧⡧⣿⣿⣿⣻⣇⠀⠄⠀⠀⠀⠀⠀⠀⠀⠀
+⠐⠂⠐⢓⣶⢾⡿⣵⣖⡓⣒⢈⠛⣁⣞⣭⣏⣿⣿⣿⣦⣿⡕⣘⣥⡀⢠⡀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠸⠂⠑⠋⠉⣳⣭⣿⡋⡹⠉⠠⠷⣿⣿⣶⣲⠓⣿⡟⠛⠛⠋⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⠿⠀⠟⣞⡌⠗⠀⢺⣞⢯⡇⠀⠈⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⢰⣋⣂⣀⠀⠰⢷⠿⠁⠀⠀⣤⢺⢋⣁⠀⠀⠀⠀⠀⡄⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⣠⠛⠉⠀⣔⠛⣶⡟⡲⠀⠀⠀⢈⠸⣿⠃⠀⠀⠀⠀⠀⡇⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⢰⠂⠀⠀⠀⡨⢭⢿⠋⡱⣀⡀⠀⢸⠀⡿⠀⠀⠀⠀⠀⠀⡆⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠸⠀⠀⠀⠀⠉⠀⢳⣧⡛⠉⠉⠳⡘⠀⡽⠈⡄⠀⡀⠀⢀⣇⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⠐⠜⢼⡤⠀⣠⠰⠳⠠⣸⢀⠃⠀⠀⠀⢏⣗⡑⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⢀⣀⠀⢸⠀⠀⢸⠔⢄⡀⠀⠀⡇⡻⠋⠀⠀⠉⠉⢹⣋⠇⢀⢀⠀⠀⠀
+⠐⠂⠒⠒⠒⠒⠒⠛⠓⢫⠛⢻⡱⠛⠫⣺⢽⣧⡧⢾⠈⡈⠈⠉⢻⢸⢵⣈⠺⠋⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠀⠰⡄⠀⠀⠸⣲⡌⢿⣾⡰⡃⢀⡤⠼⣽⣮⢣⠅⠤⠄⢀⠆
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠉⠁⠀⠘⠥⡍⣿⠟⠱⣒⣬⣤⡃⠼⣥⡤⠄⠊⠁⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠃⡿⠁⠀⠚⠀⠀⠈⢻⠂⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠃⣻⠀⠀⠀⠀⠀⠀⢸⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠂⡟⠀⠀⠀⠀⠀⠀⢸⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡧⣾⠄⠀⠀⠀⠀⠀⠘⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡇⡟⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣷⠇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣷⡅⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣯⣗⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣗⡗⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡷⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣯⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣵⡅⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⠂⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢻⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢨⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠸⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</pre>
+<pre class="art ov2">⠀⠀⠀⠀⢀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⢸⡇⠀⠀⣠⠐⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠈⡇⣠⠞⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⢠⠀⢰⡿⠏⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⢀⠃⠀⣸⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⣼⠀⢠⣽⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⢀⣇⠀⣾⢸⡇⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠈⢿⡠⣿⢽⣟⠒⠂⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠈⣧⠸⣯⡏⠀⠀⠀⠀⡆⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠘⢷⡾⣧⡀⠀⠈⠁⡗⠢⣄⡀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠙⠳⣌⠛⢦⣄⠀⡇⠀⠈⠙⣦⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠰⣾⣿⣦⡨⢽⣿⡶⠏⠁⠘⣦⠀⠀⠀⠀
+⠀⠀⠴⢶⢾⣟⠀⠈⠿⣆⡿⠐⠒⠦⣄⣿⠀⠀⠀⠀
+⠀⠀⢀⠉⠛⡿⠏⠉⢨⠉⣗⠀⠀⠀⢿⣿⡄⢸⠀⠀
+⠀⠀⢸⡄⢀⣿⣿⣄⣸⣀⣸⣇⢀⣠⣾⣅⡀⣸⣀⠀
+⠀⠀⠸⢦⣄⣹⣛⠙⢹⠛⠁⢸⡏⠋⠁⠉⠈⢹⠋⠉
+⠀⠀⠀⣈⣽⣿⠩⢤⣼⣦⢴⠸⢷⠀⠀⠀⠀⢸⠀⠀
+⠀⠀⣴⣿⡦⣿⣤⣀⣿⣿⣼⣤⣸⣆⣀⡀⠀⠈⠂⠀
+⠀⣀⣿⣒⢒⣻⡏⠈⠹⡟⢹⠋⠈⣯⠀⠀⠀⠀⠀⠀
+⠀⠙⡶⠤⠤⢾⣠⣄⠸⡇⢸⡄⠀⣍⠀⠀⠀⠀⠀⠀
+⠀⠀⣿⠍⠀⢹⠟⠙⢷⣇⠀⠀⢀⡇⠀⠀⠀⠀⠀⠀
+⠀⠀⠙⡀⠀⢸⡀⠀⠀⡟⣧⠀⠘⠀⠀⠀⠀⠀⠀⠀
+⠀⠒⢤⡸⣦⠘⠂⠀⠀⡧⢾⡆⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠻⣾⣷⡀⠀⠀⠀⠀⡇⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⢸⡞⠷⡀⠀⠀⠀⡅⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⢠⡈⣿⠆⢹⠀⠀⠀⡃⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⢸⠍⡗⠀⢼⠀⠀⠘⠁⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⣀⣼⣧⣇⡀⣼⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⢹⣿⠏⠠⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠘⡟⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⣸⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⢠⠋⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀</pre>
+      </div>
+    </div>
+  </div>
+
+<script>
+const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const bg=document.getElementById("bg"), bx=bg.getContext("2d");
+let BW,BH,cols,drops,chars="0123456789ABCDEF/|<>*".split("");
+function sizeBg(){ BW=bg.width=innerWidth; BH=bg.height=innerHeight;
+  cols=Math.floor(BW/14); drops=Array(cols).fill(0).map(()=>Math.random()*BH); }
+function rain(){
+  bx.fillStyle="rgba(10,11,10,0.09)"; bx.fillRect(0,0,BW,BH);
+  bx.font="12px JetBrains Mono, monospace";
+  for(let i=0;i<cols;i++){
+    const ch=chars[(Math.random()*chars.length)|0];
+    bx.fillStyle = Math.random()<0.3 ? "rgba(110,14,34,0.13)" : "rgba(133,132,24,0.10)";
+    bx.fillText(ch, i*14, drops[i]); drops[i]+=11;
+    if(drops[i]>BH && Math.random()>0.98) drops[i]=0;
+  }
+  requestAnimationFrame(rain);
+}
+addEventListener("resize",sizeBg); sizeBg(); if(!reduced) rain();
+
+if(!reduced){
+  const wrap=document.getElementById("wrap"); let n=0;
+  const gi=setInterval(()=>{ if(n>=5){ clearInterval(gi); return; }
+    wrap.classList.add("glitch"); n++; setTimeout(()=>wrap.classList.remove("glitch"),190);
+  }, 3200+Math.random()*2600);
+}
+
+const bootEl=document.getElementById("boot"), out=document.getElementById("out");
+const line=document.getElementById("line"), hidden=document.getElementById("hidden");
+const PROMPT="<span class='pu'>root</span><span class='pp'>@agniathreya:~# </span>";
+let locked=true;
+let sink=bootEl;
+function el(h,c){ const d=document.createElement("div"); d.className="line"+(c?" "+c:""); d.innerHTML=h; sink.appendChild(d); return d; }
+function gap(){ const d=document.createElement("div"); d.className="gap"; sink.appendChild(d); }
+const BULLET=`⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⡰⠁⠀⠀⠀⠄⠀⠀⠀⡠⠀⠀⠀⠈⢆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣰⠃⠀⠀⠀⠀⠈⠆⠀⢰⠁⠀⠀⠀⠀⠘⣆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⣤⣿⣤⣤⣀⡀⠀⠀⢸⠀⡇⠀⠀⢀⣀⣤⢤⣿⣤⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⣰⠞⠉⠙⡇⠀⠀⠈⠻⣷⣦⣼⠀⣧⣴⣾⠟⠁⠀⠀⢸⡇⠉⠳⣆⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠘⡏⠀⠀⠸⡇⠀⣀⣀⣀⠼⠀⠀⠀⠀⠀⠣⣀⣀⣀⠀⢸⠇⠀⠀⢹⡇⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠈⣧⠀⠀⠀⣿⡀⠀⠀⢉⣱⠆⠀⠀⠀⠰⣎⡉⠀⠀⢀⣿⠀⠀⠀⣴⠁⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠈⢧⡀⠀⢹⣿⣷⣿⠿⠛⠉⠙⣶⠋⠉⠛⠿⣿⣾⣿⡏⠀⢀⡼⠁⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⢦⡀⣿⣿⠁⠀⠀⠀⠀⠛⠀⠀⠀⠀⠈⣿⣿⢀⡴⠋⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠺⣿⢿⡄⠀⠀⠀⠀⠀⠀⠀⠀⠀⢠⢾⣿⠟⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⣿⠈⠢⠀⠀⠀⠀⠀⠀⠀⠐⠁⣺⠋⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠢⠄⡀⠀⠀⠀⠀⠀⢀⠠⠜⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠱⡀⠀⠀⠀⠀⠀⢀⠎⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠐⠀⠀⠀⠀⠀⠂⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠡⡀⠀⢀⠌⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠹⣤⠏⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀`;
+function bul(h){ const d=document.createElement("div"); d.className="line bul"; d.innerHTML="<span class='mk'>&#8226;</span><div class='btext'>"+h+"</div>"; sink.appendChild(d); return d; }
+function wait(ms){ return new Promise(r=>setTimeout(r,ms)); }
+
+const boot=[
+  ["$ nmap -sV --script vulscan agniathreya","faint"],
+  ["PORT     STATE  SERVICE","faint"],
+  ["22/tcp   <span class='olive'>open</span>   ssh"],
+  ["80/tcp   <span class='olive'>open</span>   http"],
+  ["443/tcp  <span class='olive'>open</span>   https"],
+  ["| vulscan:","faint"],
+  ["|   <span class='red'>CVE-2026-73542</span>  printer cert-chain MITM  <span class='olive'>[disclosed]</span>"],
+  ["|   CVSS v4.0 6.3 · v3.0 3.7","faint"],
+  ["host is up. <span class='red'>1 researcher behind it.</span>"],
+  ["<span class='red'>access granted.</span>"],
+];
+async function runBoot(){
+  for(const [h,c] of boot){ el(h,c); await wait(reduced?0:95); }
+  gap(); el("type <span class='olive'>help</span>","faint"); gap();
+  sink=out;
+  locked=false; hidden.focus(); render();
+}
+
+const sec={
+  whoami(){
+    el("I'm <span class='red'>Agni Athreya</span> (any pronouns), a fourth year CS student at the University of Georgia. Beyond the technical weeds of threat hunting and log analysis, I am committed to using cybersecurity as a mechanism to protect and advocate for queer communities, reproductive justice, and digital privacy.");
+    gap();
+    el("<span class='faint'>for more details:  cat about</span>");
+  },
+  about(){
+    el("<span class='red'>University of Georgia · Morehead Honors College · Athens, GA</span>  <span class='olive'>May&nbsp;2027</span>");
+    el("B.S. Computer Science, Areas of Emphasis in AI and Cybersecurity");
+    el("<span class='faint'>Certifications: CompTIA Security+, CrowdStrike Certified Falcon Responder, Splunk Core Power User</span>");
+    gap();
+    el("Hey there! It's a pleasure to meet you, thank you for taking the time to get to know me better. Outlined in this site is all the work I get up to, so do be sure to check out the other pages. Outside of work, I really do my best to not separate the signified from the signifier and lose myself in this digital space that I spend so much time in. I love it here, but still, I make it a point to read as much as I can, listen to new albums, throw parties, explore my city, go on countless side quests with my friends, and grow my shot glass collection. Right now, I'm trying to pick up guitar, piano, and better my songwriting skills!");
+    gap();
+    el("Here are my current favorite things that I recommend for you to check out! I'll update these periodically:");
+    gap();
+    el("<span class='red'>paintings</span>");
+    bul("Edward Henry Potthast, &quot;The Witchery of the Moonbeams&quot; (1906)");
+    bul("Henri de Toulouse-Lautrec, &quot;Le Lit (The Bed)&quot;, &quot;Dans le lit (In the Bed)&quot;, and &quot;Au lit: le baiser (In Bed: The Kiss)&quot; (1892-1895)");
+    bul("Edvard Munch, &quot;The Sun&quot; (1911)");
+    gap();
+    el("<span class='red'>poems</span>");
+    bul("Pat Schneider, &quot;The Patience of Ordinary Things&quot;");
+    bul("Frank O'Hara, &quot;Today&quot;");
+    bul("Mark Leidner, &quot;Having 'Having a Coke with You' with You&quot;");
+    bul("Robert Bly, &quot;The Teapot&quot;");
+    bul("Rabindranath Tagore, &quot;The Gardener 85&quot;");
+    bul("Wendy Cope, &quot;The Orange&quot;");
+    bul("Richard Siken, &quot;Pornography&quot;");
+    bul("Richard Siken, &quot;The Long and the Short of It&quot;");
+    gap();
+    el("<span class='red'>music</span>");
+    bul("Lorde, &quot;Virgin&quot;");
+    el("<span class='faint' style='padding-left:1.1rem'>Honestly, every Lorde album is spectacular and timeless.</span>");
+    bul("Rainbow Kitten Surprise, &quot;RKS&quot;");
+    bul("Hozier, &quot;Wasteland, Baby&quot;");
+    bul("Adrienne Lenker, &quot;songs&quot;");
+    bul("Arooj Aftab, &quot;Vulture Prince&quot;");
+    bul("Jealous of the Birds, &quot;Parma Violets&quot;");
+    bul("FKA Twigs, &quot;Eusexua&quot; and &quot;Eusexua Afterglow&quot;");
+    bul("underscores (DJ set), &quot;Elevator Music&quot;");
+    el("<span class='faint' style='padding-left:1.1rem'>U was also a triumph for her!! Long live April.</span>");
+    bul("2hollis, &quot;Pirouette&quot;");
+    bul("Tiffany Day, &quot;HALO&quot;");
+  },
+  experience(){
+    el("<span class='red'>L1 SOC Analyst Intern, Georgia Tech Research Institute (GTRI), Atlanta, GA</span>  <span class='olive'>January 2026 – present</span>");
+    bul("Monitoring unclassified networks and triaging TLP:AMBER/GREEN incidents using Splunk, CrowdStrike, Microsoft Defender, and Darktrace, including Duo brute-force attempts and detecting and resolving a host compromise from the Axios npm supply chain attack, coordinating malware remediation and credential rotation with IT via Jira.");
+    bul("Utilized Axonius, Tenable, and Censys to investigate unidirectional TCP traffic, identify dangling DNS issues, and increase infrastructure visibility by mapping domains, hostnames, and F5 load balancers into comprehensive mind maps per lab.");
+    gap();
+    el("<span class='red'>AI Sustainability Intern, Environmental Equity Information Institute (E2I2), Atlanta, GA</span>  <span class='olive'>June 2025 – present</span>");
+    bul("Architected EJNavigator, a multilingual React-based AI chatbot integrating EPA/AirNow/EJSCREEN data with Gemini AI, featuring secure session management, Firebase CI/CD deployment, and ISO 42001–aligned privacy practices.");
+    bul("Developed a composite air quality index across Georgia census tracts by normalizing pollutant variables, applying PCA for weight derivation via eigenvectors, and integrating multi-source datasets using geographic identifiers in Pandas.");
+    gap();
+    el("<span class='red'>CyberArch Intern, University of Georgia CyberArch, Athens, GA</span>  <span class='olive'>August 2025 – December 2025</span>");
+    bul("Assessed cyber risk for local government institutions and small businesses using Critical Security Controls Implementation Group 1.");
+  },
+  research(){
+    el("<span class='red'>Research Assistant, University of Georgia CyberArch, Athens, GA</span>  <span class='olive'>November 2024 – present</span>");
+    bul("Discovered certificate chain and trust verification failures in the cloud-connected Epson ET-3850, an Internet of Things (IoT) printer, demonstrating real man-in-the-middle (MITM) and data exfiltration risks over standard networks; credited with <span class='olive'>CVE-2026-73542</span>, with CVSS v4.0: 6.3 and CVSS v3.0: 3.7.");
+    bul("Presented at 2025 and 2026 CURO Symposium; recipient of Spring 2025 and Spring 2026 CURO Research Awards and the 2026 EDUCAUSE Pipeline Professional Scholarship.");
+    gap();
+    el("<span class='red'>Research Assistant, University of Georgia Small Satellite Research Laboratory, Athens, GA</span>  <span class='olive'>January 2025 – January 2026</span>");
+    bul("Integrating Learned Perceptual Image Patch Similarity (LPIPS) and Mean Squared Error (MSE) into Neural Radiance Field (NeRF)-based AI model to increase 3D rendering quality on satellite imagery using NeRF Studio and NumPy.");
+    bul("Won Best Paper for Physical and Environmental Sciences at the 2026 CURO Symposium; presented at 2025 CURO Symposium and 2026 National Conference on Undergraduate Research; published in Classic Journal, Spring 2026.");
+  },
+  cves(){
+    el("<span class='olive'>CVE-2026-73542</span>");
+    bul("Discovered certificate chain and trust verification failures in the cloud-connected Epson ET-3850, an Internet of Things (IoT) printer, demonstrating real man-in-the-middle (MITM) and data exfiltration risks over standard networks; credited with CVE-2026-73542, with CVSS v4.0: 6.3 and CVSS v3.0: 3.7.");
+    gap();
+    el("<span class='red'>vulnerability research · consumer wi-fi router</span>");
+    bul("Discovered a drive-by remote code execution (RCE) chain in a widely-deployed consumer Wi-Fi router: a Cross-Site Request Forgery (CSRF) check that fails open (CWE-352) chained with an unsanitized command injection (CWE-78), letting a malicious web page run arbitrary shell commands as root. The attacker supplies no credentials; the victim only needs to be a logged-in admin who visits the page.");
+    bul("Confirmed both bugs at the logic level by running the device's own firmware validators offline; predicted CVSS 3.1 severity ~8.0 (High). Coordinated disclosure to the vendor in progress.");
+  },
+  ctf(){
+    el("<span class='faint'>all competitions played with the Hack Pack, UGA's applied cybersecurity club.</span>");
+    gap();
+    bul("<span class='red'>NCL Fall 2026 Team Game:</span> 21st in the U.S., 98th percentile. UGA ranked 9th nationally (Cyber Power Rankings).  <span class='olive'>November 2026</span>");
+    bul("<span class='red'>CSAW Embedded Security Challenge (ESC):</span> Qualified for and competed in the finals.  <a href='paper.html'>[final paper]</a>  <span class='olive'>November 2026</span>");
+    bul("<span class='red'>CSAW CTF Qualifiers:</span> 3rd in the U.S., 5th globally out of 515 teams  <span class='olive'>September 2026</span>");
+    bul("<span class='red'>FAUST CTF:</span> 9th globally over 169 Low-LLM teams, 30th globally overall out of 502 teams  <span class='olive'>September 2026</span>");
+    bul("<span class='red'>NCAE Cyber Games Southeast Regional:</span> 2nd of 12 teams, blue team defense of critical infrastructure  <span class='olive'>February 2025</span>");
+  },
+  publications(){
+    bul("Athreya, A., Palmer, L. The power of AI: balancing ethics and harm for the environmental justice field. AI Ethics 6, 597 (2026). <a href='https://doi.org/10.1007/s43681-026-01448-x' target='_blank' rel='noopener'>doi.org/10.1007/s43681-026-01448-x</a>");
+    bul("Halaby, C., Athreya, A., Mohan, K., Mathews, L., &amp; Owens, C. (2026). Enhancing 3-D Reconstruction Using Multi-Objective Loss Functions in Neural Radiance Fields for Broad-scale Outdoor Scenes. The Classic Journal. <a href='https://theclassicjournal.org/enhancing-3-d-reconstruction/' target='_blank' rel='noopener'>theclassicjournal.org/enhancing-3-d-reconstruction</a>");
+  },
+  media(){
+    bul("<a href='https://er.educause.edu/podcasts/educause-shop-talk/2026/ais-messy-middle-students-learning-and-agency' target='_blank' rel='noopener'>AI's Messy Middle: Students, Learning, and Agency</a>  <span class='faint'>EDUCAUSE Shop Talk (podcast)</span>  <span class='olive'>November 2026</span>");
+    gap();
+    bul("<a href='https://www.fullerproject.org/us-midterms-georgia-election-affordability-beats-abortion-for-student-voters/' target='_blank' rel='noopener'>In US midterms, affordability beats abortion for Georgia's student voters</a>  <span class='faint'>The Fuller Project</span>  <span class='olive'>October 2026</span>");
+    gap();
+    bul("<a href='https://wgs.uga.edu/news/stories/2025/mellon-grant-updates' target='_blank' rel='noopener'>Mellon Grant Updates</a>  <span class='faint'>UGA Institute for Women's Studies</span>  <span class='olive'>October 2025</span>");
+    gap();
+    bul("<a href='https://www.redandblack.com/uganews/reproductive-justice-activists-at-uga-discuss-their-work-what-comes-next-after-2024-election/article_1526b58e-dda2-11ef-8e3e-b30d668a2133.html' target='_blank' rel='noopener'>Reproductive justice activists at UGA discuss their work, what comes next after 2024 election</a>  <span class='faint'>The Red &amp; Black</span>  <span class='olive'>January 2025</span>");
+  },
+  "community-involvement"(){
+    el("<span class='red'>Director, Advanced Research in Exploitation &amp; Security Lab, Noelo Lab, Athens, GA</span>  <span class='olive'>August 2025 – present</span>");
+    bul("Independently discovered a drive-by remote code execution chain (a fail-open Cross-Site Request Forgery (CSRF) check plus a root-level command injection) in a widely-deployed consumer Wi-Fi router; coordinated disclosure to the vendor in progress.");
+    bul("Contributed to a lab team finding that identified a critical unauthenticated remote code execution vulnerability in a consumer-grade router, submitted to Trend Micro's Zero Day Initiative (ZDI) and currently under embargo pending advisory publication.");
+    bul("Developed and coached a Splunk and security operations training curriculum for 10+ start-up lab members, covering SIEM workflows, incident triage, and threat detection.");
+    gap();
+    el("<span class='red'>Techies 4 Reproductive Justice, Digital Defense Fund</span>  <span class='olive'>August 2024 – January 2025</span>");
+    bul("Built an authenticated endpoint to publish API keys behind for an encrypted web application assisting patient transport to abortion clinics; improved accessibility for screen readers.");
+  },
+  writeups(){
+    el("coming soon.");
+    el("<span class='faint'>the first pwn writeup is being stitched.</span>");
+  },
+  gallery(){
+    el("coming soon.");
+    el("<span class='faint'>photos are being developed.</span>");
+  },
+  contact(){
+    el("mail       <a href='mailto:agniathreya@gmail.com'>agniathreya@gmail.com</a>");
+    el("github     <a href='https://github.com/agniathreya' target='_blank' rel='noopener'>github.com/agniathreya</a>");
+    el("linkedin   <a href='https://www.linkedin.com/in/agniathreya' target='_blank' rel='noopener'>linkedin.com/in/agniathreya</a>");
+  }
+};
+
+const cmd={
+  help(){
+    el("this site runs like a terminal. you drive it by typing a command and hitting enter.","body");
+    gap();
+    el("  ls              list everything here","body");
+    el("  cat &lt;name&gt;      open one, e.g.  cat experience","body");
+    el("  whoami          quick intro","body");
+    el("  clear           clear the screen","body");
+    gap();
+    el("tip: run  ls  first, then  cat  whichever folder you want to read.","faint");
+  },
+  whoami(){ sec.whoami(); },
+  ls(){
+    el("about/         who i am + education");
+    el("experience/    where i have worked");
+    el("research/      what i have researched");
+    el("cves/          what i have disclosed");
+    el("ctf/           where i have competed");
+    el("publications/  what i have published");
+    el("media/         coverage + interviews");
+    el("community-involvement/  what i lead + volunteer");
+    el("writeups/      coming soon");
+    el("gallery/       coming soon");
+    el("contact        how to reach me");
+    gap();
+    el("use  <span class='olive'>cat &lt;name&gt;</span>  to open one — e.g.  <span class='olive'>cat about</span>","faint");
+  },
+  cat(a){ const k=(a||"").replace(/\/$/,"");
+    if(sec[k]&&k!=="whoami") sec[k]();
+    else if(!a) el("cat what? run  ls  to see the options.","faint");
+    else el("no file called '"+a+"'. run  ls  to see what is here.","faint"); },
+  clear(){ out.innerHTML=""; }
+};
+function run(raw){ const c=raw.trim();
+  el(PROMPT+"<span class='body'>"+esc(c)+"</span>");
+  if(!c) return; const p=c.split(/\s+/), nm=p[0].toLowerCase();
+  if(cmd[nm]) cmd[nm](p[1]); else el("'"+nm+"' not found. type  help  to see what you can do.","faint"); }
+function esc(s){ return s.replace(/[&<>"]/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x])); }
+const COMMANDS=["help","whoami","ls","cat","clear"];
+const FILES=["about","experience","research","cves","ctf","publications","media","community-involvement","writeups","gallery","contact"];
+let hist=[], hi=0;
+
+function render(){
+  const v=hidden.value; let p=hidden.selectionStart; if(p==null) p=v.length;
+  line.innerHTML = esc(v.slice(0,p)) + "<span id='cursor'></span>" + esc(v.slice(p));
+}
+function setCaret(i){ i=Math.max(0,Math.min(i,hidden.value.length)); hidden.setSelectionRange(i,i); render(); }
+function toEnd(){ setCaret(hidden.value.length); }
+
+function commonPrefix(a){ let p=a[0]||""; for(const x of a){ while(!x.startsWith(p)) p=p.slice(0,-1); } return p; }
+function complete(){
+  const v=hidden.value, parts=v.split(/\s+/);
+  let opts, isFile=false;
+  if(parts.length<=1){ opts=COMMANDS.filter(c=>c.startsWith(parts[0]||"")); }
+  else if(parts[0]==="cat"){ opts=FILES.filter(f=>f.startsWith(parts[1]||"")); isFile=true; }
+  else return;
+  if(opts.length===1){ hidden.value = isFile ? "cat "+opts[0]+" " : opts[0]+" "; toEnd(); }
+  else if(opts.length>1){
+    const cur = isFile ? (parts[1]||"") : (parts[0]||""), cp=commonPrefix(opts);
+    if(cp.length>cur.length){ hidden.value = isFile ? "cat "+cp : cp; toEnd(); }
+    el(PROMPT+"<span class='body'>"+esc(hidden.value)+"</span>");
+    el("<span class='faint'>"+opts.join("   ")+"</span>"); render();
+  }
+}
+function killToEnd(){ const p=hidden.selectionStart; hidden.value=hidden.value.slice(0,p); setCaret(p); }
+function killToStart(){ const p=hidden.selectionStart; hidden.value=hidden.value.slice(p); setCaret(0); }
+function killWord(){ const p=hidden.selectionStart, left=hidden.value.slice(0,p);
+  const cut=left.replace(/\s+$/,"").replace(/\S+$/,""); hidden.value=cut+hidden.value.slice(p); setCaret(cut.length); }
+
+hidden.addEventListener("input", render);
+hidden.addEventListener("keyup", e=>{ if(["ArrowLeft","ArrowRight","Home","End"].includes(e.key)) render(); });
+hidden.addEventListener("click", render);
+hidden.addEventListener("keydown", e=>{
+  if(locked){ e.preventDefault(); return; }
+  if(e.key==="Enter"){ e.preventDefault(); const v=hidden.value; if(v.trim()) hist.push(v); hi=hist.length;
+    hidden.value=""; render(); run(v); window.scrollTo(0,document.body.scrollHeight); return; }
+  if(e.key==="Tab"){ e.preventDefault(); complete(); return; }
+  if(e.key==="ArrowUp"){ e.preventDefault(); if(hi>0){ hi--; hidden.value=hist[hi]; toEnd(); } return; }
+  if(e.key==="ArrowDown"){ e.preventDefault(); if(hi<hist.length-1){ hi++; hidden.value=hist[hi]; toEnd(); } else { hi=hist.length; hidden.value=""; toEnd(); } return; }
+  if(e.ctrlKey){ const k=e.key.toLowerCase();
+    if(k==="a"){ e.preventDefault(); setCaret(0); return; }
+    if(k==="e"){ e.preventDefault(); toEnd(); return; }
+    if(k==="k"){ e.preventDefault(); killToEnd(); return; }
+    if(k==="u"){ e.preventDefault(); killToStart(); return; }
+    if(k==="w"){ e.preventDefault(); killWord(); return; }
+  }
+});
+document.addEventListener("click",()=>{ if(locked) return; const sel=window.getSelection(); if(sel && !sel.isCollapsed) return; hidden.focus(); render(); });
+window.addEventListener("load",()=>setTimeout(runBoot,250));
+</script>
+</body>
+</html>

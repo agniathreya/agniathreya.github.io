@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Observation-Driven LLM Assessment of Embedded Systems</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.0.18/index.min.css">
+<style>
+  :root{ --bg:#0a0b0a; --body:#c3c7c4; --faint:#6a716d; --ox:#6E0E22; --olive:#858418; }
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:var(--bg); color:var(--body);
+    font-family:"JetBrains Mono",ui-monospace,monospace; }
+  header{ position:sticky; top:0; z-index:5; display:flex; align-items:center; gap:1rem;
+    padding:.8rem 1.2rem; background:rgba(10,11,10,.92); border-bottom:1px solid #1c1f1d;
+    backdrop-filter:blur(4px); }
+  header a{ color:var(--olive); text-decoration:none; font-size:13px; }
+  header a:hover{ text-decoration:underline; }
+  header .title{ color:var(--faint); font-size:12px; white-space:nowrap; overflow:hidden;
+    text-overflow:ellipsis; }
+  #pdf{ max-width:900px; margin:1.4rem auto; padding:0 1rem; display:flex; flex-direction:column;
+    align-items:center; gap:1rem; }
+  canvas.pg{ max-width:100%; height:auto; border:1px solid #1c1f1d; box-shadow:0 1px 18px rgba(0,0,0,.5); }
+  .msg{ color:var(--body); font-size:13px; padding:2rem 1rem; text-align:center; }
+  .msg a{ color:var(--olive); }
+  .load{ color:var(--faint); font-size:12px; padding:2rem; }
+</style>
+</head>
+<body>
+  <header>
+    <a href="index.html">&larr; back to terminal</a>
+    <span class="title">root@agniathreya:~# cat esc-paper.pdf</span>
+  </header>
+  <div id="pdf"><div class="load">loading paper...</div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+  const FILE="observation-driven-llm-assessment-of-embedded-systems.pdf";
+  const wrap=document.getElementById("pdf");
+  function fail(){ wrap.innerHTML="<p class='msg'>Couldn't render the PDF inline here. "
+    +"<a href='"+FILE+"'>Open or download it directly.</a></p>"; }
+  try{
+    pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    const scale=Math.min(1.6,(Math.min(window.innerWidth,900)-40)/612);
+    pdfjsLib.getDocument(FILE).promise.then(async pdf=>{
+      wrap.innerHTML="";
+      for(let i=1;i<=pdf.numPages;i++){
+        const page=await pdf.getPage(i);
+        const vp=page.getViewport({scale:scale*2});
+        const c=document.createElement("canvas");
+        c.className="pg"; c.width=vp.width; c.height=vp.height;
+        c.style.width=(vp.width/2)+"px";
+        wrap.appendChild(c);
+        await page.render({canvasContext:c.getContext("2d"),viewport:vp}).promise;
+      }
+    }).catch(fail);
+  }catch(e){ fail(); }
+</script>
+</body>
+</html>
